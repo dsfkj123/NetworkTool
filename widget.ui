@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Widget</class>
+ <widget class="QWidget" name="Widget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>860</width>
+    <height>620</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>网络助手 - TCP / UDP</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#Widget { background: #f5f7fb; color: #1f2937; font-family: &quot;Microsoft YaHei UI&quot;; font-size: 13px; }
+QGroupBox { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; margin-top: 12px; padding-top: 10px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 5px; color: #334155; }
+QLineEdit, QComboBox, QSpinBox, QPlainTextEdit { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 5px 7px; selection-background-color: #2563eb; }
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QPlainTextEdit:focus { border: 1px solid #2563eb; }
+QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled { background: #f1f5f9; color: #94a3b8; }
+QPushButton { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 7px 16px; }
+QPushButton:hover { background: #f1f5f9; border-color: #94a3b8; }
+QPushButton:pressed { background: #e2e8f0; }
+QPushButton:disabled { background: #f1f5f9; color: #94a3b8; }
+QPushButton#openButton, QPushButton#sendButton { background: #2563eb; border: 1px solid #2563eb; color: #ffffff; font-weight: 600; }
+QPushButton#openButton:hover, QPushButton#sendButton:hover { background: #1d4ed8; }
+QPushButton#openButton:disabled, QPushButton#sendButton:disabled { background: #93c5fd; border-color: #93c5fd; color: #eff6ff; }
+QCheckBox { spacing: 6px; }
+QLabel { background: transparent; }</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="leftMargin">
+    <number>16</number>
+   </property>
+   <property name="topMargin">
+    <number>14</number>
+   </property>
+   <property name="rightMargin">
+    <number>16</number>
+   </property>
+   <property name="bottomMargin">
+    <number>14</number>
+   </property>
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="headerLayout">
+     <item>
+      <widget class="QLabel" name="titleLabel">
+       <property name="styleSheet">
+        <string notr="true">font-size: 23px; font-weight: 700; color: #0f172a;</string>
+       </property>
+       <property name="text">
+        <string>网络助手</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="subtitleLabel">
+       <property name="styleSheet">
+        <string notr="true">color: #64748b;</string>
+       </property>
+       <property name="text">
+        <string>TCP / UDP 调试工具</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="headerSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="statusLabel">
+       <property name="styleSheet">
+        <string notr="true">color: #64748b; font-weight: 600;</string>
+       </property>
+       <property name="text">
+        <string>● 未连接</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="configGroupBox">
+     <property name="title">
+      <string>连接配置</string>
+     </property>
+     <layout class="QGridLayout" name="configLayout">
+      <property name="leftMargin">
+       <number>12</number>
+      </property>
+      <property name="topMargin">
+       <number>14</number>
+      </property>
+      <property name="rightMargin">
+       <number>12</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <property name="horizontalSpacing">
+       <number>10</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>10</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="modeLabel">
+        <property name="text">
+         <string>工作模式</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="modeComboBox">
+        <property name="minimumSize">
+         <size>
+          <width>130</width>
+          <height>0</height>
+         </size>
+        </property>
+        <item>
+         <property name="text">
+          <string>TCP 客户端</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>TCP 服务端</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>UDP</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="localAddressLabel">
+        <property name="text">
+         <string>本地地址</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QComboBox" name="localAddressComboBox">
+        <property name="minimumSize">
+         <size>
+          <width>145</width>
+          <height>0</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="4">
+       <widget class="QLabel" name="localPortLabel">
+        <property name="text">
+         <string>本地端口</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="5">
+       <widget class="QSpinBox" name="localPortSpinBox">
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>65535</number>
+        </property>
+        <property name="value">
+         <number>8888</number>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="6" rowspan="2">
+       <widget class="QPushButton" name="openButton">
+        <property name="minimumSize">
+         <size>
+          <width>110</width>
+          <height>44</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>连接</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="remoteAddressLabel">
+        <property name="text">
+         <string>目标地址</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1" colspan="3">
+       <widget class="QLineEdit" name="remoteAddressEdit">
+        <property name="text">
+         <string>127.0.0.1</string>
+        </property>
+        <property name="placeholderText">
+         <string>IP 地址或域名</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="4">
+       <widget class="QLabel" name="remotePortLabel">
+        <property name="text">
+         <string>目标端口</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="5">
+       <widget class="QSpinBox" name="remotePortSpinBox">
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>65535</number>
+        </property>
+        <property name="value">
+         <number>8888</number>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="clientGroupBox">
+     <property name="title">
+      <string>客户端管理</string>
+     </property>
+     <layout class="QHBoxLayout" name="clientLayout">
+      <property name="leftMargin">
+       <number>12</number>
+      </property>
+      <property name="rightMargin">
+       <number>12</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="clientTargetLabel">
+        <property name="text">
+         <string>发送目标</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="clientComboBox"/>
+      </item>
+      <item>
+       <widget class="QLabel" name="clientCountLabel">
+        <property name="styleSheet">
+         <string notr="true">color: #64748b;</string>
+        </property>
+        <property name="text">
+         <string>已连接：0</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="receiveGroupBox">
+     <property name="title">
+      <string>数据接收</string>
+     </property>
+     <layout class="QVBoxLayout" name="receiveLayout">
+      <property name="leftMargin">
+       <number>12</number>
+      </property>
+      <property name="rightMargin">
+       <number>12</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <property name="spacing">
+       <number>7</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="receiveToolbar">
+        <item>
+         <widget class="QCheckBox" name="receiveHexCheckBox">
+          <property name="text">
+           <string>HEX 显示</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="receiveSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="clearReceiveButton">
+          <property name="text">
+           <string>清空接收区</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QPlainTextEdit" name="receiveTextEdit">
+        <property name="styleSheet">
+         <string notr="true">font-family: Consolas, &quot;Microsoft YaHei UI&quot;; font-size: 13px; line-height: 1.4;</string>
+        </property>
+        <property name="readOnly">
+         <bool>true</bool>
+        </property>
+        <property name="placeholderText">
+         <string>连接事件与收发数据将在这里显示</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="sendGroupBox">
+     <property name="title">
+      <string>数据发送</string>
+     </property>
+     <layout class="QVBoxLayout" name="sendLayout">
+      <property name="leftMargin">
+       <number>12</number>
+      </property>
+      <property name="rightMargin">
+       <number>12</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <property name="spacing">
+       <number>7</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="sendToolbar">
+        <item>
+         <widget class="QCheckBox" name="sendHexCheckBox">
+          <property name="text">
+           <string>HEX 发送</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="appendNewlineCheckBox">
+          <property name="text">
+           <string>追加换行</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="sendSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="clearSendButton">
+          <property name="text">
+           <string>清空</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QPlainTextEdit" name="sendTextEdit">
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>105</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">font-family: Consolas, &quot;Microsoft YaHei UI&quot;;</string>
+        </property>
+        <property name="placeholderText">
+         <string>输入要发送的文本；HEX 模式示例：48 65 6C 6C 6F</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="sendActionLayout">
+        <item>
+         <widget class="QLabel" name="sendHintLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #64748b;</string>
+          </property>
+          <property name="text">
+           <string>文本使用 UTF-8 编码</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="sendActionSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="sendButton">
+          <property name="minimumSize">
+           <size>
+            <width>120</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>发送</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="footerLayout">
+     <item>
+      <widget class="QLabel" name="connectionDetailsLabel">
+       <property name="styleSheet">
+        <string notr="true">color: #64748b;</string>
+       </property>
+       <property name="text">
+        <string>请选择模式并配置连接参数</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="footerSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="statisticsLabel">
+       <property name="styleSheet">
+        <string notr="true">color: #475569;</string>
+       </property>
+       <property name="text">
+        <string>接收：0 B　发送：0 B</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="resetStatsButton">
+       <property name="text">
+        <string>计数清零</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
